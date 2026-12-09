@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+
+\usepackage[top=0.94in,bottom=0.94in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[
+  hidelinks,
+  pdftitle={Complete Unconditional Woodall Horizon for K(2,6,1..10), Zero-Gap Even K(2,6,2r) Collapse, Exact rhoA <= 1 Stability on K(2,4,2c), Universal Peeling, 3-Axis Reduction, and Antipodal Shellability},
+  pdfauthor={Thomas Schulze},
+  pdfcreator={LaTeX}
+]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\crnum}{cr}
+\DeclareMathOperator{\rcrnum}{\overline{cr}}
+\DeclareMathOperator{\iocr}{iocr}
+\DeclareMathOperator{\Aut}{Aut}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\Large\bfseries Complete Unconditional Woodall Horizon for $K_{2,6,1\ldots 10}$, Zero-Gap All-Even $K_{2,6,2r}$ Collapse, Exact $\rho_A \le 1$ Stability on $K_{2,4,2c}$, Universal Peeling, 3-Axis All-Even Reduction, and Antipodal Shellability}
+\author{Thomas Schulze\\
+\small (AI-assisted mathematical research preprint; not yet refereed by a human mathematician;\\
+\small see Section~\ref{sec:provenance})}
+\date{December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\fbox{\parbox{0.97\textwidth}{\small
+\textbf{AI-Provenance \& Review Status:} All proofs, exact-integer certificates, Lean~4 formalizations, SAT/LRAT verifiers, and text in this preprint were generated and audited by AI agents with \textbf{zero human peer review yet}. Across its five theorems (mapped individually in Table~\ref{tab:summary}), the bundle employs independently checkable \texttt{lrat-check} proofs, exact-integer Bernstein--Cholesky, Burer--Monteiro, and Farkas dual certificates, zero-float Python verifiers (\texttt{0} \texttt{ast.Div}, \texttt{0} \texttt{assert}, \texttt{0} float literals), and kernel-checked Lean~4.33.1 modules (\texttt{0 sorry}, \texttt{0 native\_decide}). Both Harborth's conjecture (for general $l \ge 3$) and Zarankiewicz's conjecture (for $\min(m,n) \ge 7$ beyond Woodall's classical horizon) remain \textbf{open} in the peer-reviewed literature. Independent human verification is strongly encouraged.}}
+
+\medskip
+
+\begin{abstract}
+We establish five machine-checkable advances on Harborth's conjecture $\crnum(K_{l,m,n}) = H(l,m,n)$ and its structural coupling to Zarankiewicz's conjecture $\crnum(K_{a,b}) = Z(a,b)$, relying on zero unrefereed 2026 Zarankiewicz preprints, zero $6$-vertex realizability atlases (\texttt{atlas6.json}), zero branch-and-bound in the new verification layer, and zero floating-point proof trust:
+\begin{enumerate}
+  \item \textbf{Unconditional 3-Axis All-Even Reduction Theorem (Lean~4.33.1).} For all $a,b,c \ge 1$ and both $\crnum^* \in \{\crnum, \iocr\}$, the exact arithmetic identity
+  $(2a+2b+2c-4)\,H(2a,2b,2c) = 2a\,H(2a-1,2b,2c) + 2b\,H(2a,2b-1,2c) + 2c\,H(2a,2b,2c-1)$
+  combined with universal $4$-endpoint double-counting proves Harborth's lower bound at $(2a,2b,2c)$ from its three single-vertex decrements, with zero Zarankiewicz assumption (\texttt{AllEvenThreeAxisReduction.lean}, \texttt{0 sorry}, \texttt{0 native\_decide}).
+  \item \textbf{Exact Coupled Geometric-Mean Stability ($\rho_A \le 1$) on All $K_{2,4,2c}$ ($c \ge 1$) and Universal All-$(a,b,c)$ Crossing-Free Pair Peeling.} We prove two universal theorems for every even complete tripartite graph $K_{2a,2b,2c}$ ($a,b \ge 1$) and every $\lambda > 0$: an exact weighted parity-cut perfect-square diagonal identity and a $6$-line crossing-free pair peeling theorem $Q_\lambda(D) \ge Q_\lambda(D - \{u,v\})$ ($c \ge 2$). Combining peeling, a pure-Python $\F_2$ base-case proof at $c=1$, a $6$-bit Tutte--Wu/Woodall global parity invariant $\Psi_6$, and $28$ exact-integer continuous-$\lambda$ Bernstein-PSD Cholesky certificates ($L_{\mathrm{int}} L_{\mathrm{int}}^\top / Q_L^2$, $Q_L \in \{64,128\}$) over $[1/2,1]$, we prove unconditionally $W_A(D) \le 2\sqrt{E_A(D)F_{BC}(D)}$ for every good drawing $D$ of $K_{2,4,2c}$ ($c \ge 1$), sharpening $\sqrt{10/9}$ to exact~$1$ and proving Harborth's conjecture for all twin-cloned drawings $D[a,1,1]$ of $K_{2a,4,2c}$.
+  \item \textbf{Unconditional Classical $\crnum(K_{2,6,6}) = 108$ and Zero-Gap All-Even $K_{2,6,2r}$ Collapse.} Via $142$ freshly replayed \texttt{lrat-check} proofs (pure \texttt{s2-j1} axioms, zero \texttt{atlas6}) and $1{,}051$ exact-integer Farkas duals closing all $48{,}415$ Lemma-A2 profiles across $n \in \{6,12,14,16\}$, we prove unconditionally $\crnum(K_{2,6,6}) = 108$ and close all remaining even gap values $2r \in \{12,14,16\}$ under bipartite Zarankiewicz and inductive hypotheses, joining our earlier algebraic closure ($2r \ge 18$) with zero finite gap.
+  \item \textbf{Complete 4th Unconditional Classical Woodall Horizon ($K_{2,6,7\ldots 10}$).} Combining an antipodal planar-$K_{2,8}$ 2-star peeling lemma, $238$ \texttt{lrat-check} proofs, $383$ exact \texttt{int64} Burer--Monteiro PSD certificates closing all $260$ canonical $K_{2,6}$ orbits for $n \in \{7,9\}$, and $309$ exact-integer Farkas duals closing all $75{,}038$ even profiles for $n \in \{8,10\}$, we prove $\crnum(K_{2,6,7\ldots 10}) = 150, 192, 246, 300$, completing the entire unconditional classical Woodall horizon $\crnum(K_{2,6,n}) = H(2,6,n)$ for all $1 \le n \le 10$.
+  \item \textbf{Universal Antipodal Shellability (Lean~4.33.1) and Explicit Straight-Line Felsner-Type Obstructions ($K_{3,3,3}$, $K_{3,3,4}$).} Formalizing an elementary Kuratowski induction $\crnum(K_{3,N}) \ge z(N)$ and an inductive numerical shelling certificate (\texttt{AntipodalShellability.lean}, \texttt{0 sorry}, \texttt{0 native\_decide}), we prove unconditionally $\crnum(D) \ge H(l,m,n)$ (and $\crnum(D) \ge Z(m,n)$ at $l=0$) for every antipodally shellable good drawing $D$ of $K_{l,m,n}$ ($l,m,n \ge 0$), using only Kuratowski's theorem and the planar-$K_{2,N}$ Jordan-curve lune lemma. Conversely, we exhibit explicit exact-integer straight-line $\R^2$ Harborth-attaining drawings of $K_{3,3,3}$ ($27$ edges, $\crnum = 15$) and $K_{3,3,4}$ ($33$ edges, $\crnum = 25$) with zero crossing-free same-part pairs, establishing the tripartite analogue of Felsner's GD~2026 $K_9$ obstruction.
+\end{enumerate}
+\end{abstract}
+
+%=============================================================================
+\section{Introduction, Preliminaries, and Literature Attribution}
+\label{sec:intro}
+%=============================================================================
+
+Let $\crnum(G)$ denote the classical topological crossing number of a finite simple graph $G$ on the sphere $S^2$ (equivalently in $\R^2$), taken over good drawings in which adjacent edges do not cross, independent edges cross at most once transversely, and no three edges share an interior point. Let $\iocr(G)$ denote the independent odd crossing number over arbitrary generic drawings. Define
+\[
+  z(k) := \left\lfloor \frac{k}{2} \right\rfloor \left\lfloor \frac{k-1}{2} \right\rfloor, \qquad
+  Z(a,b) := z(a)\,z(b),
+\]
+and Harborth's conjectured crossing number for complete tripartite graphs~\cite{Har71}:
+\begin{equation}\label{eq:harborth}
+  H(l,m,n) := z(l)z(m) + z(m)z(n) + z(n)z(l)
+              + z(l)\left\lfloor \frac{mn}{2} \right\rfloor
+              + z(m)\left\lfloor \frac{nl}{2} \right\rfloor
+              + z(n)\left\lfloor \frac{lm}{2} \right\rfloor.
+\end{equation}
+For every $l,m,n \ge 1$, Harborth~\cite{Har71} and Gethner, Hogben, Lidick\'y, Pfender, Ruiz, and Young~\cite{GHLPRY17} give explicit rectilinear good drawings establishing $\crnum(K_{l,m,n}) \le \rcrnum(K_{l,m,n}) \le H(l,m,n)$.
+
+\subsection*{Published Classical Literature and Acyclic Upstream Dependencies}
+In the published peer-reviewed literature:
+\begin{itemize}
+  \item \textbf{Bipartite Zarankiewicz base cases:} Kleitman~\cite{Kle70} proved unconditionally $\crnum(K_{a,b}) = Z(a,b)$ for all $\min(a,b) \le 6$; Woodall~\cite{Woo93} proved $\crnum(K_{7,7}) = 81$ and $\crnum(K_{7,9}) = 144$, from which standard $1$-vertex deletion yields $\crnum(K_{7,8}) = 108$, $\crnum(K_{7,10}) = 180$, $\crnum(K_{8,8}) = 144$, $\crnum(K_{8,9}) = 192$, and $\crnum(K_{8,10}) = 240$, alongside the $K_{2,m}$ cyclic-rotation antidistance theorem.
+  \item \textbf{Complete tripartite base cases:} $K_{1,2,n}$ and $K_{2,2,n}$ follow directly from Kleitman~\cite{Kle70} and Harborth~\cite{Har71}; Asano~\cite{Asa86} proved $K_{1,3,n}$ and $K_{2,3,n}$; Huang--Zhao~\cite{HZ08} proved $\crnum(K_{1,4,n}) = H(1,4,n)$; Ho~\cite{Ho08} proved $K_{1,5,n}$ unconditionally (and general $K_{1,m,n}$ modulo $K_{m+1,n}$); and Ho~\cite{Ho13} proved $\crnum(K_{2,4,n}) = H(2,4,n) = 6z(n) + 2n$ for all $n \ge 1$.
+  \item \textbf{Companion machine-checked upstream releases:} Theorems~\ref{thm:k266} and~\ref{thm:k26_7_10} invoke the unconditional classical base case $\crnum(K_{2,6,5}) = 78$ from~\cite{Sch26k25n}, together with the Lean~4.33.1 structural lemmas of General Reversed-Pair Peeling, Even-Part Horizon Collapse, and All-Even Gap Collapse~\cite{Sch26k44n,Sch26k25n}. Note that the upstream proof of $K_{2,6,5} = 78$ relies on $K_{2,5,5} = 56$ via branch-and-bound, whereas the new verification layer presented here uses zero branch-and-bound, zero \texttt{atlas6.json}, and zero unrefereed 2026 Zarankiewicz preprints.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Summary of the five certified theorems in this release (all verifiers pass strict AST \texttt{0/0/0}: \texttt{0} \texttt{ast.Div}, \texttt{0} \texttt{assert}, \texttt{0} float literals).}
+\label{tab:summary}
+\begin{tabular}{@{}cllll@{}}
+\toprule
+Thm & Result & Scope & Key Engine & Time \\
+\midrule
+\ref{thm:3axis} & 3-Axis All-Even Reduction & $\crnum,\iocr$, $\forall a,b,c \ge 1$ & Lean~4.33.1 + stdlib & $\sim 3\text{ s}$ \\
+\ref{thm:rho1} & Exact $\rho_A \le 1$ on $K_{2,4,2c}$ & $\crnum$, $\forall c \ge 1$ & Pure stdlib, $\Psi_6$, $28$ $L L^\top$ & $\sim 5.4\text{ s}$ \\
+\ref{thm:k266} & $K_{2,6,6}=108$, $K_{2,6,2r}$ ($2r{\ge}12$) & $\crnum$ ($n=6$ uncond.) & $142$ LRAT, $1{,}051$ duals & $\sim 22\text{ s}$ \\
+\ref{thm:k26_7_10} & $K_{2,6,7\ldots 10} = 150,192,246,300$ & $\crnum$, uncond. & $238$ LRAT, $383$ BM, $309$ duals & $\sim 2\text{ m}$ \\
+\ref{thm:shellable} & Antipodal Shellability + Obstructions & $\crnum$, $\forall l,m,n \ge 0$ & Lean~4.33.1 + pure stdlib & $\sim 1.3\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Theorem 1: Unconditional 3-Axis All-Even Reduction (Lean 4.33.1)}
+\label{sec:3axis}
+%=============================================================================
+
+This theorem is the tripartite analogue of Kleitman's~\cite{Kle70} classical bipartite parity-counting reduction $\crnum(K_{2a-1,2b}) = Z(2a-1,2b) \implies \crnum(K_{2a,2b}) = Z(2a,2b)$. All arithmetic and double-counting lemmas below are kernel-verified in \texttt{lean/AllEvenThreeAxisReduction.lean} (\texttt{0 sorry}, \texttt{0 native\_decide}, standard Lean axioms only) and cross-checked by the standalone verifier \texttt{verify\_k2mn\_and\_alleven\_3axis.py}.
+
+\begin{lemma}[Exact Cut-Minus-Pair and All-Even 3-Axis Identities]
+\label{lem:3axis-alg}
+For all $x, y \in \Z_{\ge 0}$, $z(x + y) = z(x) + z(y) + \lfloor xy/2 \rfloor$, hence for all $l,m,n \in \Z_{\ge 0}$,
+\[
+  H(l,m,n) = Z(l, m+n) + Z(m, l+n) + Z(n, l+m) - Z(l,m) - Z(l,n) - Z(m,n).
+\]
+Moreover, for all integers $a, b, c \ge 1$,
+\begin{equation}\label{eq:3axis-id}
+  (2a+2b+2c-4)\,H(2a,2b,2c) = 2a\,H(2a-1,2b,2c) + 2b\,H(2a,2b-1,2c) + 2c\,H(2a,2b,2c-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $z(2a) - z(2a-1) = a - 1$ and $\lfloor 2a(2b)/2 \rfloor - \lfloor (2a-1)(2b)/2 \rfloor = b$, we have
+\[
+  2a\big(H(2a,2b,2c) - H(2a-1,2b,2c)\big) = 2z(2a)z(2b) + 2z(2a)z(2c) + 4bc\,z(2a) + 2ab\,z(2c) + 2ac\,z(2b).
+\]
+Summing cyclically over $(a,b,c)$ yields $4H(2a,2b,2c)$, which rearranges to~\eqref{eq:3axis-id}.
+\end{proof}
+
+\begin{theorem}[Unconditional 3-Axis All-Even Reduction]
+\label{thm:3axis}
+Let $a,b,c \ge 1$ and let $\crnum^* \in \{\crnum, \iocr\}$ (with zero Zarankiewicz assumption). If
+\begin{gather*}
+  \crnum^*(K_{2a-1,2b,2c}) \ge H(2a-1,2b,2c), \qquad
+  \crnum^*(K_{2a,2b-1,2c}) \ge H(2a,2b-1,2c), \\
+  \crnum^*(K_{2a,2b,2c-1}) \ge H(2a,2b,2c-1),
+\end{gather*}
+then $\crnum^*(K_{2a,2b,2c}) \ge H(2a,2b,2c)$, and equality holds if equality holds on the three decremented neighbors. More generally, for any $l,m,n \ge 1$ with $l+m+n \ge 4$, if all $1$-vertex deletions satisfy Harborth and $\crnum^*(D) = H(l,m,n) - L$, then $(l+m+n-4)\,L \le \Delta(l,m,n)$, where $\Delta(2a,2b,2c) = 0$.
+\end{theorem}
+
+\begin{proof}
+Every independent edge pair has exactly $4$ distinct endpoints and therefore survives in $D - x$ for exactly $l+m+n-4$ vertices $x \in A \cup B \cup C$. Summing $\crnum^*(D - x)$ over all $x$ gives
+\[
+  (l+m+n-4)\,\crnum^*(D) = \sum_{u \in A} \crnum^*(D-u) + \sum_{v \in B} \crnum^*(D-v) + \sum_{w \in C} \crnum^*(D-w).
+\]
+At $(2a,2b,2c)$, substituting the three deletion hypotheses and applying~\eqref{eq:3axis-id} yields $(2a+2b+2c-4)\,\crnum^*(D) \ge (2a+2b+2c-4)\,H(2a,2b,2c)$; dividing by $2a+2b+2c-4 \ge 2$ completes the proof.
+\end{proof}
+
+%=============================================================================
+\section{Theorem 2: Exact $\rho_A \le 1$ Stability on $K_{2,4,2c}$ and Universal All-$(a,b,c)$ Peeling}
+\label{sec:rho1}
+%=============================================================================
+
+For any good drawing $D$ of an even complete tripartite graph $K_{2a,2b,2c}$ ($a,b,c \ge 1$) on parts $(A,B,C)$ of sizes $(2a,2b,2c)$, write $\crnum(D) - H(2a,2b,2c) = F_{BC}(D) + E_A(D) - W_A(D)$, where $F_{BC} := X_{BC} - Z(2b,2c)$, $E_A := (X_{AB} - Z(2a,2b)) + (X_{AC} - Z(2a,2c)) + (d_A - 2ba(a-1)c)$, and $W_A := (2ab(b-1)c - c_{BA}) + (2abc(c-1) - c_{CA})$. For every real $\lambda > 0$, define
+\[
+  Q_\lambda(D) := \lambda F_{BC}(D) + \frac{1}{\lambda} E_A(D) - W_A(D).
+\]
+Set $m := 2a + 2b$, let $Z_m$ be the set of cyclic rotations of $A \cup B$ anchored at $0 \in A$, and for $(\pi,\sigma) \in Z_m \times Z_m$ let $T_{\pi,\sigma}$ be the set of triples $(x_{BB}, x_{AB}, x_{AA})$ arising from the $2^{m-1}$ parity-cut vectors $z(s) := o(\pi) \oplus o(\sigma) \oplus \mathbf{1}_{\mathrm{nz}} \oplus \mathrm{cut}(s)$ ($s \in \{0,1\}^m$, $s_0 = 0$). Define the \emph{weighted parity-cut matrix}
+\[
+  D_m^{(\lambda)}(\pi,\sigma) := \min_{(x_{BB},x_{AB},x_{AA}) \in T_{\pi,\sigma}} \Big(\lambda x_{BB} + x_{AB} + \frac{1}{\lambda} x_{AA}\Big).
+\]
+(At $\lambda = 1$ and $m = 6$, $D_6^{(1)}$ coincides entrywise with Woodall's cyclic-transposition matrix $D_6$; at $m = 8$, $D_8^{(1)}$ strictly lower-bounds classical Woodall $D_8$, differing on $24$ entries of the identity-anchored row.)
+
+\begin{theorem}[Universal Weighted Parity-Cut Perfect-Square Identity]
+\label{thm:perf-sq}
+For every $a,b \ge 1$, every $\pi \in Z_m$, and every $\lambda > 0$,
+\[
+  D_m^{(\lambda)}(\pi,\pi) = \lambda\,b(b-1) + 2ab + \frac{1}{\lambda}\,a(a-1),
+\]
+which equals twice the Harborth $(C,C)$-pair baseline of $Q_\lambda(D)$. Moreover, for every reversed pair $(\pi,\pi^{\mathrm{rev}})$ and every $\sigma \in Z_m$, $D_m^{(\lambda)}(\pi,\sigma) + D_m^{(\lambda)}(\pi^{\mathrm{rev}},\sigma) \ge D_m^{(\lambda)}(\pi,\pi)$.
+\end{theorem}
+
+\begin{proof}
+At $\pi_u = \pi_v = \pi$, setting $s'_0 := 1$ and $s'_i := s_i$ ($i \ge 1$) identifies $z(s)$ with the indicator of same-side pairs of the bipartition $s'$. Writing $r_B = b + x$ and $r_A = a + y$ for the counts of $B$- and $A$-vertices on side~$0$ gives
+\[
+  \lambda x_{BB} + x_{AB} + \frac{1}{\lambda} x_{AA}
+  = \Big(\lambda\,b(b-1) + 2ab + \frac{1}{\lambda}\,a(a-1)\Big) + \Big(\sqrt{\lambda}\,x + \frac{1}{\sqrt{\lambda}}\,y\Big)^2,
+\]
+minimized at the integer point $x = y = 0$. For the reversed-pair triangle inequality, anchor-$0$ reversal satisfies $o(\pi) \oplus o(\pi^{\mathrm{rev}}) = \mathbf{1}_{\mathrm{nz}}$, so XORing optimal parity-cut vectors for $(\pi,\sigma)$ and $(\pi^{\mathrm{rev}},\sigma)$ cancels $o(\sigma)$ and yields $\mathbf{1}_{\mathrm{nz}} \oplus \mathrm{cut}(s_1 \oplus s_2)$; applying the Hamming triangle inequality on each of the three disjoint pair blocks $(BB, AB, AA)$ completes the proof.
+\end{proof}
+
+\begin{theorem}[Universal Crossing-Free Pair Peeling Theorem]
+\label{thm:peel-univ}
+Let $D$ be any good drawing of $K_{2a,2b,2c}$ ($a,b \ge 1$, $c \ge 2$). If $\{u,v\} \subset C$ is a crossing-free pair ($c_{uv}(D) = 0$), then $c_{BA}(u) + c_{BA}(v) \ge 2ab(b-1)$, $d_A(u) + d_A(v) \ge 2ba(a-1)$, and for every real $\lambda > 0$,
+\[
+  Q_\lambda(D) \ge Q_\lambda(D - \{u,v\}).
+\]
+Consequently, any minimal-order counterexample ($c \ge 2$) to $Q_\lambda(D) \ge 0$ satisfies $c_{uv}(D) \ge 1$ for every $\{u,v\} \subset C$, and $c_{uv}(D) \ge 2a + 2b - 1$ on every reversed pair ($\pi_v = \pi_u^{\mathrm{rev}}$).
+\end{theorem}
+
+\begin{proof}
+Since $c_{uv}(D) = 0$, the induced $K_{2,m}$ on $\{u,v\} \times (A \cup B)$ is planar, forcing $\pi_v = \pi_u^{\mathrm{rev}}$ and $\mathrm{ori}_u(a',b_i,b_j) + \mathrm{ori}_v(a',b_i,b_j) \equiv 1 \pmod 2$. For each $a' \in A$ and $\{b_i,b_j\} \subset B$, the $5$-edge graph $K_4 - (b_i,b_j)$ has two independent edge pairs whose crossing sum $\theta_{u,a'}(b_i,b_j)$ satisfies $\theta_{u,a'}(b_i,b_j) \equiv 1 + \mathrm{ori}_{a'}(u,b_i,b_j) + \mathrm{ori}_u(a',b_i,b_j) \pmod 2$. Adding $u$ and $v$ gives $\theta_{u,a'}(b_i,b_j) + \theta_{v,a'}(b_i,b_j) \equiv 1 + \mathrm{ori}_{a'}(u,b_i,b_j) + \mathrm{ori}_{a'}(v,b_i,b_j) \pmod 2$. The two rays $(a',u),(a',v)$ split the $2b$ rays from $a'$ to $B$ into arcs of sizes $k_{a'}$ and $2b - k_{a'}$; every same-arc pair forces odd sum ($\ge 1$), giving $c_{BA}(u) + c_{BA}(v) \ge \sum_{a' \in A} (\binom{k_{a'}}{2} + \binom{2b - k_{a'}}{2}) \ge 2ab(b-1)$. Swapping $A \leftrightarrow B$ yields $d_A(u) + d_A(v) \ge 2ba(a-1)$. Together with Theorem~\ref{thm:perf-sq} on each of the $2(c-1)$ vertices $w \in C \setminus \{u,v\}$, every baseline drop is matched, proving $Q_\lambda(D) \ge Q_\lambda(D - \{u,v\})$. Finally, when $\pi_v = \pi_u^{\mathrm{rev}}$ and $c_{uv}(D) \ge 1$, the $C_4$ crossing-parity bits form a nonempty cut of $K_m$, whose size is $r(m-r) \ge m-1 = 2a+2b-1$.
+\end{proof}
+
+\begin{theorem}[Exact Coupled Geometric-Mean Stability on All $K_{2,4,2c}$, $c \ge 1$]
+\label{thm:rho1}
+For every integer $c \ge 1$ and every good drawing $D$ of $K_{2,4,2c}$,
+\[
+  W_A(D) \le 2\sqrt{E_A(D)\,F_{BC}(D)} \qquad \big(\rho_A(D) \le 1\big).
+\]
+Consequently, for every $a,c \ge 1$, every twin-cloned drawing $D[a,1,1]$ of $K_{2a,4,2c}$ satisfies Harborth's conjecture unconditionally: $\crnum(D[a,1,1]) - H(2a,4,2c) = a^2 E_A(D) + F_{BC}(D) - a W_A(D) \ge (a\sqrt{E_A(D)} - \sqrt{F_{BC}(D)})^2 \ge 0$.
+\end{theorem}
+
+\begin{proof}[Proof Overview (Verified by \texttt{verify\_k242c\_exact\_rho1\_and\_universal\_peeling.py})]
+By Kleitman~\cite{Kle70} ($F_{BC} \ge 0$), Huang--Zhao~\cite{HZ08} ($W_A \le 2 F_{BC}$, closing $\lambda^* \ge 1$), and the Two-Color Semicircle Cap ($W_A \le 4 E_A$, closing $\lambda^* \le 1/2$), it suffices to prove $Q_\lambda(D) \ge 0$ for all $\lambda \in [1/2, 1]$ and $c \ge 1$.
+\begin{enumerate}
+  \item \textbf{Base case $c = 1$ ($K_{2,4,2}$):} Section~1 of the pure-stdlib verifier reconstructs the $27$-row Tutte--Wu $\F_2$ parity system on all $106$ independent edge pairs ($53$ complementary $C_4$ pairs) and proves $(W_A > 0 \land W_A^2 > 4 E_A F_{BC})$ is $100\%$ UNSAT via exact $\F_2$ projection and meet-in-the-middle in $\sim 9\text{ ms}$ (zero external SAT solver).
+  \item \textbf{Induction ($c \ge 2$) and peeled parity-cut matrix:} On a minimal counterexample ($c \ge 2$), Theorem~\ref{thm:peel-univ} forces $c_{uv}(D) \ge 5$ on reversed pairs, giving weighted cost $P_\lambda(u,v) \ge 5\lambda > 2\lambda$ for $\lambda \in [1/2,1]$. Replacing only the excluded zero triple $(0,0,0)$ on reversed pairs by $(2,0,0)$ yields $M_{\mathrm{peel}}^{(\lambda)}$. Writing $k_\lambda := (-\delta_B) - \frac{1}{\lambda} d_A$, the branch $k_\lambda \le 0$ closes unconditionally via $-\delta_C \le 2\sqrt{X_{AC} F_{BC}}$. When $k_\lambda > 0$, let $h_\lambda := d_\lambda^\top y \ge k_\lambda > 0$ be the rotation-wise upper bound. If $y^\top (M_{\mathrm{peel}}^{(\lambda)} - (\lambda + 2)J) y \ge \frac{\lambda}{2 X_{AB}} h_\lambda^2$, then
+  \[
+    Q_\lambda(D) \ge \frac{X_{AB}}{\lambda} - k_\lambda + \frac{\lambda h_\lambda^2}{4 X_{AB}}
+    = \frac{\lambda}{4 X_{AB}}\Big(h_\lambda - \frac{2 X_{AB}}{\lambda}\Big)^2 + (h_\lambda - k_\lambda) \ge 0.
+  \]
+  \item \textbf{Exact $\Psi_6$ and continuous-$\lambda$ Bernstein-PSD certification:} Eliminating $X_2$ and $X_0$ from the $47$-row $K_{2,4,2}$ Tutte--Wu + Woodall system isolates a $6$-bit global parity invariant $\Psi_6 \in \F_2^6$ shared identically by every $u \in C$. Across all $13$ canonical $K_{2,4}$ core orbits ($4$ instant with $\tilde d \le 0$, $5$ raw, $4$ split by $\Psi_6$ into $9$ exact $\Aut(\text{core})$-orbits whose isometry on both \texttt{feas\_g} and \texttt{cell\_triples} is verified explicitly), the verifier checks $28$ exact-integer degree-$2$ Bernstein-PSD Cholesky certificates $S_k = L_{\mathrm{int},k} L_{\mathrm{int},k}^\top / Q_L^2 \succeq 0$ ($Q_L \in \{64,128\}$) over the contiguous cover $[1/2, 3/5] \cup [3/5, 1]$ in $\sim 5.4\text{ s}$ with zero floats.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Honest Scope Boundaries]
+Theorem~\ref{thm:rho1} proves nonnegativity of the $3 \times 3$ sector form $M_{\mathrm{sec}}(D)$ on symmetric rays $(t, s, t)$ ($t,s \ge 0$); it does \emph{not} imply full asymmetric $3 \times 3$ copositivity over all $(t_1, s, t_2) \in \R_{\ge 0}^3$, nor does it prove Harborth's conjecture for arbitrary non-two-pole drawings of $K_{2a,4,2c}$ ($a \ge 2$, blocked by Wall~E1 where tetrahedral drawings of $K_{4,4,2c}$ have $E_A = 0 < W_A$). By contrast, Theorems~\ref{thm:perf-sq} and~\ref{thm:peel-univ} hold unconditionally for \emph{every} good drawing of \emph{every} $K_{2a,2b,2c}$.
+\end{remark}
+
+%=============================================================================
+\section{Theorem 3: Unconditional $\crnum(K_{2,6,6}) = 108$ and Zero-Gap All-Even $K_{2,6,2r}$ Collapse}
+\label{sec:k266}
+%=============================================================================
+
+For $K_{2,6,n}$, Harborth's formula evaluates to $H(2,6,n) = 6n + Z(8,n) = 6n + 12z(n)$ (in particular, $H(2,6,2r) = 12r^2$ for even $n = 2r$ and $H(2,6,2r+1) = 3(2r+1)^2 + 3$ for odd $n = 2r+1$).
+
+\begin{theorem}[Unconditional $\crnum(K_{2,6,6}) = 108$ and All-Even $K_{2,6,2r}$ Collapse]
+\label{thm:k266}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Unconditional classical exact crossing number:} $\crnum(K_{2,6,6}) = 108 = H(2,6,6)$.
+  \item \textbf{Zero-gap all-even Zarankiewicz-to-Harborth collapse:} For every even integer $n = 2r \ge 12$, assuming $\crnum(K_{8,k}) \ge Z(8,k)$ for all $3 \le k \le 2r$ and $\crnum(K_{2,6,2r-2}) \ge H(2,6,2r-2)$, $\crnum(K_{2,6,2r-1}) \ge H(2,6,2r-1)$, we have $\crnum(K_{2,6,2r}) = H(2,6,2r) = 12r^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Architecture]
+Verified by \texttt{verify\_k266\_and\_k26\_alleven.py}. Explicit $3\mathrm{D}$ integer spherical geodesic witnesses verify $\crnum(K_{2,6,n}) \le H(2,6,n)$ for $n \in \{6,12,14,16\}$. For $2r \ge 18$, Even-Part Horizon Collapse~\cite{Sch26k44n} already closes $\crnum(K_{2,6,2r}) \ge H(2,6,2r)$ purely algebraically because $F = X_0 \le \binom{2}{2}\binom{6}{2} = 15 < 17 \le 2r - 1$. On any hypothetical counterexample $D$ of $K_{2,6,n}$ ($n \in \{6,12,14,16\}$) with deficit $L = H(2,6,n) - \crnum(D) \ge 1$, General Reversed-Pair Peeling forces $c_{ij}(D) \ge 1$ for all $\{i,j\} \subset C$, and the general-$L$ slack-pinning identities bound $(n-1)L + \Delta \le F \le 15$ (so $L \in \{1,2,3\}$ at $n=6$, and $L=1$ uniquely at $n \in \{12,14,16\}$). Section~2 constructs the $100$-variable $X_0$-free $K_{2,6,2}$ Tutte--Wu coset from scratch, verifies $S_6(B)$-invariance, and replays $10/10$ \texttt{cadical --lrat=true} + \texttt{lrat-check} proofs establishing $F_{2,6,2}(0\ldots 12) = [12,11,10,9,8,7,6,6,5,5,4,3,0]$. Section~3 replays $132/132$ pure \texttt{s2-j1} \texttt{lrat-check} proofs ($12$ $K_{2,2,6}$ pair bounds + $120$ $K_{3,2,6}$ triangle bounds, zero \texttt{atlas6}). Section~4 enumerates all $48{,}415$ feasible Lemma-A2 profiles across $n \in \{6,12,14,16\}$ and eliminates every single one via $1{,}051/1{,}051$ exact Python-integer Farkas dual certificates (\texttt{k266\_and\_k26\_alleven\_farkas\_certs.json.gz}, $85.5\text{ KB}$), leaving $0$ survivors.
+\end{proof}
+
+%=============================================================================
+\section{Theorem 4: Complete 4th Unconditional Classical Woodall Horizon ($K_{2,6,7\ldots 10}$)}
+\label{sec:k26_7_10}
+%=============================================================================
+
+\begin{theorem}[Complete Unconditional Classical Woodall Horizon for $K_{2,6,n}$]
+\label{thm:k26_7_10}
+Unconditionally in the classical topological crossing number $\crnum$,
+\[
+  \crnum(K_{2,6,7}) = 150, \qquad
+  \crnum(K_{2,6,8}) = 192, \qquad
+  \crnum(K_{2,6,9}) = 246, \qquad
+  \crnum(K_{2,6,10}) = 300.
+\]
+Combined with Kleitman~\cite{Kle70}, Asano~\cite{Asa86}, Ho~\cite{Ho13}, $\crnum(K_{2,6,5}) = 78$~\cite{Sch26k25n}, and Theorem~\ref{thm:k266}, this proves $\crnum(K_{2,6,n}) = H(2,6,n)$ unconditionally for all $1 \le n \le 10$ (values $6$, $12$, $30$, $48$, $78$, $108$, $150$, $192$, $246$, $300$), matching Woodall's~\cite{Woo93} entire bipartite horizon $K_{8,1\ldots 10}$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Exact acyclic proof chain and verification counts for Theorem~\ref{thm:k26_7_10} (\texttt{verify\_k26\_7\_to\_10\_\allowbreak exact\_unconditional.py}).}
+\label{tab:k26_7_10}
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+$n$ & $H$ & Upstream Inputs & Elimination Engine & Surv. \\
+\midrule
+$7$ & $150$ & $K_{2,6,5}{=}78$, $Z(8,3)$, $Z(8,7)$ & $260$ orbits, $383$ \texttt{int64} BM + $238$ LRAT & $0$ \\
+$8$ & $192$ & $K_{2,6,6}{=}108$, $K_{2,6,7}{=}150$, $Z(8,7..8)$ & $14{,}960$ profiles, $167$ exact-int duals & $0$ \\
+$9$ & $246$ & $K_{2,6,7}{=}150$, $Z(8,3)$, $Z(8,9)$ & $260$ orbits, $383$ \texttt{int64} BM + $238$ LRAT & $0$ \\
+$10$ & $300$ & $K_{2,6,8}{=}192$, $K_{2,6,9}{=}246$, $Z(8,9..10)$ & $60{,}078$ profiles, $142$ duals + Mantel/A1 & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof Architecture]
+The verification executes strictly in the acyclic order $n = 7 \to 8 \to 9 \to 10$ (Table~\ref{tab:k26_7_10}) via \texttt{verify\_k26\_7\_to\_10\_\allowbreak exact\_unconditional.py}:
+\begin{enumerate}
+  \item \textbf{Upper bounds and odd 2-star peeling (Section~1):} Explicit $3\mathrm{D}$ integer spherical geodesic witnesses verify $\crnum(K_{2,6,n}) \le 150, 192, 246, 300$. On any odd minimal counterexample ($n \in \{7,9\}$), an antipodal planar-$K_{2,8}$ Jordan-curve argument proves $a_u + a_v \ge 12$ whenever $c(u,v) = 0$, ruling out $c(u,v) = 0$ via $H(2,6,n-2) + 12 + 12(n-2) = H(2,6,n)$; direct planarization of a single crossing rules out $c(u,v) = 1$ at $D_8(\pi_u,\pi_v) = 0$ (since a single crossing forces an adjacent transposition $D_8 = 1 \ne 0$), yielding $c(u,v) \ge \max(D_8(\pi_u,\pi_v), 2 \cdot \mathbf{1}_{D_8 = 0})$.
+  \item \textbf{$238/238$ formal \texttt{lrat-check} proofs (Section~2):} Fresh replay of $10$ $F_{2,6,2}$ proofs + $72$ $K_{2,2,6}$ pair proofs + $156$ $K_{3,2,6}$ triangle proofs under pure \texttt{s2-j1} axioms (zero \texttt{atlas6}, programmatic partition-completeness and symmetry-soundness verified).
+  \item \textbf{Odd cases $n \in \{7,9\}$ via $260$ orbits and $383$ exact \texttt{int64} Burer--Monteiro certificates (Section~3):} All $460{,}800$ $K_{2,6}$ core states reduce (double-locked by Orbit--Stabilizer) to $260$ canonical orbits. Using exact $W_4$-parity vertex costs $a_{\mathcal{O}}(\pi)$ and exact bitwise \texttt{s2+J1} lifted pair matrices, $383/383$ exact \texttt{int64} factorized PSD matrices $V_{\mathrm{int}} V_{\mathrm{int}}^\top$ (stored in $4$ split \texttt{.npz} shards, max $21.83\text{ MiB}$) close every single orbit for both $n = 7$ and $n = 9$ with zero floats and zero unused certificates.
+  \item \textbf{Even cases $n \in \{8,10\}$ via $309$ exact-integer Farkas duals (Section~4):} Exhaustive pure-integer Lemma-A2 profile enumeration across all feasible deficits $L \ge 1$ ($14{,}960$ profiles at $n = 8$, $60{,}078$ profiles at $n = 10$) closes every profile via $167 + 142 = 309$ exact-integer Farkas duals (plus Mantel's theorem and Lemma~A1 at $n = 10$), leaving $0$ survivors.\qedhere
+\end{enumerate}
+\end{proof}
+
+%=============================================================================
+\section{Theorem 5: Universal Antipodal Shellability and Straight-Line Felsner-Type Obstructions}
+\label{sec:shellable}
+%=============================================================================
+
+Felsner~\cite{Fel26} and Chikkatur--Zeng~\cite{CZ26} proved the Harary--Hill conjecture for antipodally shellable drawings of $K_n$, while Felsner~\cite{Fel26} reports antipodal-free optimal drawings of $K_9$ ($36$ edges, with attribution to Sunohara and Orthaber/Aichholzer). We establish the exact complete-tripartite and complete-bipartite analogues (using the same-part crossing-free pair condition $c_{uv} = 0$, which is a tripartite analogue of Felsner's complete-graph condition and does not constitute a counterexample to his complete-graph conjecture).
+
+\begin{theorem}[Universal Antipodally-Shellable Harborth \& Zarankiewicz Theorem and Obstructions]
+\label{thm:shellable}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Positive Theorem} (Lean~4.33.1, \textup{\texttt{Antipodal\allowbreak Shellability.lean}}, \textup{\texttt{0 sorry}}, \textup{\texttt{0 native\_\allowbreak decide}}): Let $D$ be any good drawing of $K_{l,m,n}$ ($l,m,n \ge 0$) that is \emph{antipodally shellable}, meaning reducible to a planar Harborth base ($l,m,n \le 2$, or two parts $\le 1$, or one part $0$ and another $\le 2$) by a finite sequence of crossing-free same-part pair deletions ($c_{uv} = 0$) across parts $A, B, C$. Then unconditionally (using only Kuratowski's theorem $\crnum(K_{3,3}) \ge 1$, single-vertex deletion for $K_{3,N}$, and the planar-$K_{2,N}$ Jordan-curve lune bound for the edge-subdrawing $S_u \cup S_v$ at $N \ge 2$):
+  \[
+    \crnum(D) \ge H(l,m,n),
+  \]
+  and specializing $l = 0$ yields $\crnum(D) \ge Z(m,n)$ for every antipodally shellable drawing of $K_{m,n}$.
+  \item \textbf{Dynamic Shellability of Benchmark Families:} Every standard $6$-ray Harborth drawing ($K_{3,3,3}\ldots K_{5,5,5}$), the $2$-page drawing of $K_{2,4,4}$, \textup{\texttt{WITNESS\_K344\_F4ALL4\_R2}}, and the non-unique positive-coherence Harborth-attaining (and optimal within the antipodally shellable class) spherical geodesic witness \textup{\texttt{Theorem A2(b)}} on $K_{12,12,12}$ ($\crnum = 9{,}180$, zero clean pairs in part~$A$, shelling in $12$ tight steps to planar $K_{12,0,0}$) are certified dynamically antipodally shellable.
+  \item \textbf{Explicit Straight-Line Felsner-Type Obstructions:} There exist explicit exact-integer general-position straight-line drawings in $\R^2$ attaining Harborth's bound with \emph{zero} crossing-free same-part pairs (\textup{\texttt{clean = [0, 0, 0]}}, hence not antipodally shellable):
+  \begin{itemize}
+    \item \textup{\texttt{WITNESS\_K333\_CPF\_R2}} on $K_{3,3,3}$ ($9$ vertices, $27$ edges, $\crnum = 15 = H(3,3,3)$, $\min c = [1,1,1]$; optimality $\crnum(K_{3,3,3}) = 15$ proved separately by Ouyang~\cite{Ouy25} and \textup{\texttt{harborth-k33n}}~\cite{Sch26k33n}),
+    \item \textup{\texttt{WITNESS\_K334\_CPF\_R2}} on $K_{3,3,4}$ ($10$ vertices, $33$ edges, $\crnum = 25 = H(3,3,4)$, $\min c = [2,1,1]$; optimality $\crnum(K_{3,3,4}) = 25$ proved separately in~\cite{Sch26k33n}).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Architecture]
+Building on \texttt{lean/\allowbreak General\allowbreak Reversed\allowbreak Pair\allowbreak Peeling.lean}, the module \texttt{lean/\allowbreak Antipodal\allowbreak Shellability.lean} proves \texttt{k3N\_\allowbreak ge\_\allowbreak zInt} ($\crnum(K_{3,N}) \ge z(N)$ for all $N \ge 0$) directly from $\crnum(K_{3,3}) \ge 1$ and single-vertex deletion $(N-2)\crnum(K_{3,N}) \ge N\crnum(K_{3,N-1})$ (using no Kleitman black box). Whenever $c_{uv}(D) = 0$ on $K_{l,m,n}$ with $N := l + m \ge 2$, the edge-subdrawing $S_u \cup S_v \cong K_{2,N}$ (omitting $E(A,B)$) is planar on $S^2$ and partitions $S^2$ into $N$ lunes; the Jordan-curve lune lower bound and crossing-set partition supply an inductive \emph{numerical shelling certificate} \texttt{Antipodally\allowbreak Shellable} \texttt{crK3 l m n cr}. Inducting on this certificate via \texttt{general\_\allowbreak reversed\_\allowbreak pair\_\allowbreak peeling\_\allowbreak all0} and \texttt{Htri\_\allowbreak eq\_\allowbreak zero\_\allowbreak of\_\allowbreak planarBase} proves \texttt{antipodally\_\allowbreak shellable\_\allowbreak harborth} and \texttt{antipodally\_\allowbreak shellable\_\allowbreak zarankiewicz}. Parts~(2)--(3) are verified in $\sim 1.3\text{ s}$ with exact integer and \texttt{Fraction} arithmetic (zero floats, zero divisions) by \texttt{verify\_\allowbreak antipodal\_\allowbreak shellability\_\allowbreak and\_\allowbreak obstructions.py}.
+\end{proof}
+
+%=============================================================================
+\section{Modular Roadmap, Verification Suite, and AI-Provenance}
+\label{sec:provenance}
+%=============================================================================
+
+\paragraph{Modular Extension Points.}
+This monograph and verification bundle are structured modularly so that companion developments currently in progress---such as the all-$n$ Zarankiewicz-to-Harborth bridge for $K_{3,4,n}$---can slot cleanly into future minor releases without modifying any certificate, Lean module, or verifier in Sections~\ref{sec:3axis}--\ref{sec:shellable}.
+
+\paragraph{Reproducibility.}
+Every file in the release repository is strictly under $22\text{ MiB}$ (max $21.83\text{ MiB} = 22.89\text{ MB}$, zero Git LFS) and pinned in \texttt{SHA256SUMS}. The Python verification suite requires \textbf{Python~3.10 or later} (tested on Python~3.12.12, using \texttt{int.bit\_count()}). Running \texttt{python3 -B -O -W error verifiers/\allowbreak run\_all.py --fast} executes the exact-inventory \texttt{SHA256SUMS} check, strict AST \texttt{0/0/0} audit across all six scripts, Theorem~\ref{thm:3axis}, Theorem~\ref{thm:rho1} (pure Python stdlib), Theorem~\ref{thm:k266} (\texttt{--skip-lrat}), and Theorem~\ref{thm:shellable} (pure Python stdlib) in $\sim 10\text{ s}$. Running with \texttt{--full --jobs 2} (with \texttt{cadical} and \texttt{lrat-check} on \texttt{PATH} or via \texttt{CADICAL} / \texttt{LRAT\_CHECK}, plus NumPy for Theorem~\ref{thm:k26_7_10}) replays all $380$ formal LRAT proofs and all $383$ \texttt{int64} Burer--Monteiro PSD certificates end-to-end.
+
+\paragraph{AI-Provenance.}
+All proofs, Lean~4 formalizations, Python verifiers, exact-integer certificates, and manuscript prose in this release were produced with substantial AI assistance and audited by automated adversarial AI referees. No human mathematician has yet refereed this work; independent human verification is warmly invited.
+
+\begin{thebibliography}{99}
+
+\bibitem{Asa86}
+K.~Asano, \emph{The crossing number of $K_{1,3,n}$ and $K_{2,3,n}$}, J. Graph Theory \textbf{10} (1986), 1--8.
+
+\bibitem{CZ26}
+A.~Chikkatur and J.~Zeng, \emph{Some results on Archdeacon's conjecture for rotation systems}, preprint arXiv:2609.11599 (2026).
+
+\bibitem{Fel26}
+S.~Felsner, \emph{Antipodal pairs and crossing numbers}, Proc. 34th Int. Symp. Graph Drawing and Network Visualization (GD~2026), 2026 (reporting antipodal-free optimal drawings of $K_9$ with attribution to Sunohara and Orthaber/Aichholzer).
+
+\bibitem{GHLPRY17}
+E.~Gethner, L.~Hogben, B.~Lidick\'y, F.~Pfender, A.~Ruiz, and M.~Young, \emph{On crossing numbers of complete tripartite and balanced complete multipartite graphs}, J. Graph Theory \textbf{84} (2017), 552--565.
+
+\bibitem{Har71}
+H.~Harborth, \emph{\"Uber die Kreuzungszahl vollst\"andiger, $n$-geteilter Graphen}, Math. Nachr. \textbf{48} (1971), 179--188.
+
+\bibitem{Ho08}
+P.~T.~Ho, \emph{The crossing number of $K_{1,m,n}$}, Discrete Math. \textbf{308} (2008), 5996--6002.
+
+\bibitem{Ho13}
+P.~T.~Ho, \emph{The crossing number of $K_{2,4,n}$}, Ars Combinatoria \textbf{109} (2013), 527--537.
+
+\bibitem{HZ08}
+Y.~Huang and T.~Zhao, \emph{The crossing number of $K_{1,4,n}$}, Discrete Math. \textbf{308} (2008), 1634--1638.
+
+\bibitem{Kle70}
+D.~J.~Kleitman, \emph{The crossing number of $K_{5,n}$}, J. Combin. Theory \textbf{9} (1970), 315--323.
+
+\bibitem{Ouy25}
+Z.~Ouyang, \emph{The Crossing Numbers of $K_{3,3,n}$ and $K_{3,3}\Box T$}, Bull. Malays. Math. Sci. Soc. \textbf{48} (2025), Art.~84.
+
+\bibitem{Sch26k33n}
+T.~Schulze, \emph{Unconditional Exact Classical Crossing Number of $K_{3,3,n}$}, GitHub release \texttt{schulzee/harborth-k33n} v1.1.1, DOI \texttt{10.5281/zenodo.24724222} (2026).
+
+\bibitem{Sch26k44n}
+T.~Schulze, \emph{Complete Classical Woodall Horizon for $K_{4,4,n}$, General Reversed-Pair Peeling, and Even-Part Horizon Collapse}, GitHub release \texttt{schulzee/harborth-k44n-woodall-horizon} (2026).
+
+\bibitem{Sch26k25n}
+T.~Schulze, \emph{All-$n$ Zarankiewicz-to-Harborth Bridge for $K_{2,5,n}$, Complete Classical Woodall Horizons for $K_{2,5,n}$ and $K_{3,4,n}$, Unconditional $\crnum(K_{3,5,5}) = 92$, Zero-Gap Even-Part $K_{4,4,2r}$ Collapse, and a Zero-Float Global Level-3 Copositive Certificate for $K_{7,n}$}, GitHub release \texttt{schulzee/harborth-k25n-k34n-k355} (2026).
+
+\bibitem{Woo93}
+D.~R.~Woodall, \emph{Cyclic-order graphs and Zarankiewicz's crossing-number conjecture}, J. Graph Theory \textbf{17} (1993), 657--671.
+
+\end{thebibliography}
+
+\end{document}

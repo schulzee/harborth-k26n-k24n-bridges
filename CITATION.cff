@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Complete Unconditional Classical Woodall Horizon for K_{2,6,1..10}, Zero-Gap All-Even K_{2,6,2r} Collapse, Exact Coupled Geometric-Mean Stability (rho_A <= 1) on All K_{2,4,2c}, Universal Crossing-Free Pair Peeling, 3-Axis All-Even Reduction, and Universal Antipodal Shellability"
+message: "If you use this monograph, Lean 4 formalization, exact integer certificates, or verification scripts, please cite this repository."
+type: software
+authors:
+  - family-names: Schulze
+    given-names: Thomas
+repository-code: "https://github.com/schulzee/harborth-k26n-k24n-bridges"
+version: "1.0.0"
+date-released: "2026-12-08"
+license: MIT
+keywords:
+  - crossing number
+  - Harborth conjecture
+  - Zarankiewicz conjecture
+  - complete tripartite graphs
+  - Woodall horizon
+  - LRAT verification
+  - Bernstein PSD certificates
+  - Lean 4

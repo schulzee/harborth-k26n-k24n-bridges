@@ -1,0 +1,17 @@
+name = "harborth_k26n_k24n_bridges"
+version = "1.0.0"
+defaultTargets = ["AllEvenThreeAxisReduction", "GeneralReversedPairPeeling", "AntipodalShellability"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "AllEvenThreeAxisReduction"
+
+[[lean_lib]]
+name = "GeneralReversedPairPeeling"
+
+[[lean_lib]]
+name = "AntipodalShellability"
