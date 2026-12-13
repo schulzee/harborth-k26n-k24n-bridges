@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{microtype}
 \usepackage[
   hidelinks,
   pdftitle={Complete Unconditional Woodall Horizon for K(2,6,1..10), Zero-Gap Even K(2,6,2r) Collapse, Exact rhoA <= 1 Stability on K(2,4,2c), Universal Peeling, 3-Axis Reduction, and Antipodal Shellability},
@@ -32,7 +33,10 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
 
-\title{\Large\bfseries Complete Unconditional Woodall Horizon for $K_{2,6,1\ldots 10}$, Zero-Gap All-Even $K_{2,6,2r}$ Collapse, Exact $\rho_A \le 1$ Stability on $K_{2,4,2c}$, Universal Peeling, 3-Axis All-Even Reduction, and Antipodal Shellability}
+\title{\Large\bfseries Complete Unconditional Woodall Horizon for $K_{2,6,1\ldots 10}$,\\
+Zero-Gap All-Even $K_{2,6,2r}$ Collapse, Exact $\rho_A \le 1$\\
+Stability on $K_{2,4,2c}$, Universal Peeling,\\
+3-Axis All-Even Reduction, and Antipodal Shellability}
 \author{Thomas Schulze\\
 \small (AI-assisted mathematical research preprint; not yet refereed by a human mathematician;\\
 \small see Section~\ref{sec:provenance})}
@@ -153,7 +157,7 @@ At $(2a,2b,2c)$, substituting the three deletion hypotheses and applying~\eqref{
 \end{proof}
 
 %=============================================================================
-\section{Theorem 2: Exact $\rho_A \le 1$ Stability on $K_{2,4,2c}$ and Universal All-$(a,b,c)$ Peeling}
+\section{Theorem 2: Exact \texorpdfstring{$\rho_A \le 1$}{rho\_A <= 1} Stability on \texorpdfstring{$K_{2,4,2c}$}{K(2,4,2c)} and Universal All-\texorpdfstring{$(a,b,c)$}{(a,b,c)} Peeling}
 \label{sec:rho1}
 %=============================================================================
 
@@ -225,7 +229,7 @@ Theorem~\ref{thm:rho1} proves nonnegativity of the $3 \times 3$ sector form $M_{
 \end{remark}
 
 %=============================================================================
-\section{Theorem 3: Unconditional $\crnum(K_{2,6,6}) = 108$ and Zero-Gap All-Even $K_{2,6,2r}$ Collapse}
+\section{Theorem 3: Unconditional \texorpdfstring{$\crnum(K_{2,6,6}) = 108$}{cr(K(2,6,6)) = 108} and Zero-Gap All-Even \texorpdfstring{$K_{2,6,2r}$}{K(2,6,2r)} Collapse}
 \label{sec:k266}
 %=============================================================================
 
@@ -245,7 +249,7 @@ Verified by \texttt{verify\_k266\_and\_k26\_alleven.py}. Explicit $3\mathrm{D}$ 
 \end{proof}
 
 %=============================================================================
-\section{Theorem 4: Complete 4th Unconditional Classical Woodall Horizon ($K_{2,6,7\ldots 10}$)}
+\section{Theorem 4: Complete 4th Unconditional Classical Woodall Horizon (\texorpdfstring{$K_{2,6,7\ldots 10}$}{K(2,6,7..10)})}
 \label{sec:k26_7_10}
 %=============================================================================
 
@@ -308,7 +312,7 @@ Felsner~\cite{Fel26} and Chikkatur--Zeng~\cite{CZ26} proved the Harary--Hill con
   \item \textbf{Dynamic Shellability of Benchmark Families:} Every standard $6$-ray Harborth drawing ($K_{3,3,3}\ldots K_{5,5,5}$), the $2$-page drawing of $K_{2,4,4}$, \textup{\texttt{WITNESS\_K344\_F4ALL4\_R2}}, and the non-unique positive-coherence Harborth-attaining (and optimal within the antipodally shellable class) spherical geodesic witness \textup{\texttt{Theorem A2(b)}} on $K_{12,12,12}$ ($\crnum = 9{,}180$, zero clean pairs in part~$A$, shelling in $12$ tight steps to planar $K_{12,0,0}$) are certified dynamically antipodally shellable.
   \item \textbf{Explicit Straight-Line Felsner-Type Obstructions:} There exist explicit exact-integer general-position straight-line drawings in $\R^2$ attaining Harborth's bound with \emph{zero} crossing-free same-part pairs (\textup{\texttt{clean = [0, 0, 0]}}, hence not antipodally shellable):
   \begin{itemize}
-    \item \textup{\texttt{WITNESS\_K333\_CPF\_R2}} on $K_{3,3,3}$ ($9$ vertices, $27$ edges, $\crnum = 15 = H(3,3,3)$, $\min c = [1,1,1]$; optimality $\crnum(K_{3,3,3}) = 15$ proved separately by Ouyang~\cite{Ouy25} and \textup{\texttt{harborth-k33n}}~\cite{Sch26k33n}),
+    \item \textup{\texttt{WITNESS\_\allowbreak K333\_\allowbreak CPF\_\allowbreak R2}} on $K_{3,3,3}$ ($9$ vertices, $27$ edges, $\crnum = 15 = H(3,3,3)$, $\min c = [1,1,1]$; optimality $\crnum(K_{3,3,3}) = 15$ proved separately by Ouyang~\cite{Ouy25} and \textup{\texttt{harborth-\allowbreak k33n}}~\cite{Sch26k33n}),
     \item \textup{\texttt{WITNESS\_K334\_CPF\_R2}} on $K_{3,3,4}$ ($10$ vertices, $33$ edges, $\crnum = 25 = H(3,3,4)$, $\min c = [2,1,1]$; optimality $\crnum(K_{3,3,4}) = 25$ proved separately in~\cite{Sch26k33n}).
   \end{itemize}
 \end{enumerate}
