@@ -8,6 +8,9 @@
 > **Both Harborth's conjecture (for general $l \ge 3$) and Zarankiewicz's conjecture (in published peer-reviewed literature for $\min(m,n) \ge 7$ beyond Woodall's finite horizon) remain OPEN.**
 > All proofs, exact-integer certificates, Lean 4 formalizations, SAT/LRAT verifiers, and text in this release were developed and audited with substantial AI assistance (`[1-ref]` independent automated AI referee audits with all repairs applied). **No human mathematician has yet refereed this monograph or its verification suite.** Independent human verification is strongly encouraged.
 
+> [!NOTE]
+> **Subsequent Program Updates (2026-12-22):** The archived `v1.0.0` monograph, certificates, and Lean 4 formalizations remain unchanged. The all-$n$ $K_{3,4,n}$ Zarankiewicz bridge noted as in progress below has since been released in [`harborth-k25n-k34n-k355`](https://github.com/schulzee/harborth-k25n-k34n-k355) (`v2.0.0`); independently, [`harborth-k3mn-k4mn`](https://github.com/schulzee/harborth-k3mn-k4mn) (`v1.0.2`, `[2-ref]`) and subsequent `[2-ref]` computer-free, zero-Zarankiewicz manuscripts (good drawings only — ordinary $\mathrm{cr}$ and rectilinear $\overline{\mathrm{cr}}$, not $\mathrm{iocr}$; independent automated AI referee audits, distinct from human peer review, which remains pending) now settle all $K_{3..7,m,n}$, $K_{8,8..10,n}$, $K_{9,9,2h+1}$, and all-size 1-page (convex) drawings, moving the unique smallest open complete tripartite graph to **$K_{9,9,10}$** ($H = 3{,}136$). See the [Research Program Hub](https://github.com/schulzee/harborth-research).
+
 ---
 
 ## 1. Five Headline Certified Theorems
