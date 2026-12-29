@@ -7,7 +7,7 @@
 **Lean 4 supplement (2026-12-29).** [Download the source archive](lean/harborth-lean-k26n-k24n-bridges-v1.0.0.tar.xz) for the size-two values, stability and transfer results. Extract it into a fresh directory and follow the enclosed README. The [shared library](https://github.com/schulzee/harborth-lean) lists related proofs. This supplement is separate from the original monograph.
 
 > **Important Epistemic & AI-Provenance Notice:**
-> **Both Harborth's conjecture (for general $l \ge 3$) and Zarankiewicz's conjecture (in published peer-reviewed literature for $\min(m,n) \ge 7$ beyond Woodall's finite horizon) remain OPEN.**
+> **Update (2026-12-29): Harborth's formula is now proved for all $K_{l,m,n}$, with a Lean 4 proof, in [`harborth-klmn`](https://github.com/schulzee/harborth-klmn) ([doi:10.5281/zenodo.25761030](https://doi.org/10.5281/zenodo.25761030)).** Zarankiewicz's formula was proved in 2026 (OpenAI, preprint); `harborth-klmn` contains another proof. Neither work has completed human peer review. The text of this repository was written before these results.
 > All proofs, exact-integer certificates, Lean 4 formalizations, SAT/LRAT verifiers, and text in this release were developed and audited with substantial AI assistance (`[1-ref]` independent automated AI referee audits with all repairs applied). **No human mathematician has yet refereed this monograph or its verification suite.** Independent human verification is strongly encouraged.
 
 > [!NOTE]
